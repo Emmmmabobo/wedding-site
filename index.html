@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彣峻 & 韋澄 · 2027.01.16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --navy: #1b2240;
+  --navy-dark: #151b35;
+  --gold: #CFA766;
+  --lavender: #B09FC4;
+  --text: #f0ece6;
+  --text-muted: rgba(240,236,230,0.45);
+  --border-gold: rgba(207,167,102,0.22);
+  --border-lav: rgba(176,159,196,0.22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(21,27,53,0.95);
+  backdrop-filter: blur(8px);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px;
+  border-bottom: 0.5px solid var(--border-gold);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 16px;
+  color: var(--gold); letter-spacing: 2px; cursor: pointer;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 11px; letter-spacing: 1.5px;
+  color: var(--text-muted); padding: 6px 10px;
+  border-radius: 6px; transition: all .2s; font-family: 'Nunito', sans-serif;
+}
+.nav-btn:hover, .nav-btn.active { color: var(--gold); background: rgba(207,167,102,.08); }
+.nav-btn.staff-btn-nav { color: var(--lavender); }
+.nav-btn.staff-btn-nav:hover { color: var(--lavender); background: rgba(176,159,196,.1); }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  text-align: center; padding: 48px 24px 36px;
+  background: var(--navy-dark); position: relative; overflow: hidden;
+}
+.hero-topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--lavender) 50%, var(--gold) 70%, transparent);
+}
+.floral { position: absolute; top: 16px; opacity: .5; pointer-events: none; }
+.floral.left { left: -4px; }
+.floral.right { right: -4px; transform: scaleX(-1); }
+.monogram-wrap { width: 108px; height: 108px; margin: 0 auto 20px; position: relative; }
+.monogram-ring {
+  width: 108px; height: 108px; border-radius: 50%;
+  border: 0.5px solid rgba(207,167,102,.5);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(21,27,53,.7); position: relative;
+}
+.monogram-ring::before {
+  content: ''; position: absolute; inset: 7px; border-radius: 50%;
+  border: 0.5px solid rgba(176,159,196,.28);
+}
+.mono-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 24px; color: var(--gold); letter-spacing: 2px;
+}
+.hero-tag { font-size: 9px; letter-spacing: 5px; color: var(--lavender); text-transform: uppercase; margin-bottom: 10px; }
+.role-row { display: flex; justify-content: center; gap: 64px; margin-bottom: 4px; }
+.role-label { font-size: 9px; letter-spacing: 3px; color: rgba(176,159,196,.65); text-transform: uppercase; }
+.hero-names-zh { font-size: 52px; font-weight: 400; letter-spacing: 10px; line-height: 1; margin-bottom: 6px; }
+.hero-amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; color: var(--gold); margin: 0 6px; vertical-align: middle; }
+.hero-names-en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: rgba(207,167,102,.55); letter-spacing: 3px; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0; }
+.orn-line { width: 44px; height: 0.5px; background: rgba(207,167,102,.35); }
+.orn-d { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .6; }
+.orn-d2 { width: 4px; height: 4px; border-radius: 50%; background: var(--lavender); opacity: .6; }
+.hero-date { font-size: 10px; letter-spacing: 5px; color: rgba(240,236,230,.38); text-transform: uppercase; }
+.hero-venue { font-size: 12px; color: var(--lavender); letter-spacing: 1.5px; margin-top: 6px; }
+
+/* ── QUICK ACTIONS ── */
+.quick-actions {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  padding: 20px 20px 0;
+}
+.qa-card {
+  background: var(--navy-dark); border: 0.5px solid var(--border-gold);
+  border-radius: 10px; padding: 18px; text-align: center; cursor: pointer;
+  transition: all .2s;
+}
+.qa-card:hover { border-color: var(--gold); background: rgba(207,167,102,.05); }
+.qa-card i { font-size: 24px; color: var(--gold); display: block; margin-bottom: 8px; }
+.qa-card .qa-label { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+
+/* ── INFO CARDS ROW ── */
+.info-cards {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  margin: 20px 20px 0;
+}
+.info-card {
+  background: var(--navy-dark); border: 0.5px solid var(--border-gold);
+  border-radius: 10px; padding: 16px 14px;
+}
+.info-card i { font-size: 20px; color: var(--gold); display: block; margin-bottom: 8px; }
+.info-card .ic-label { font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(240,236,230,.3); margin-bottom: 4px; }
+.info-card .ic-val { font-family: 'Cormorant Garamond', serif; font-size: 15px; line-height: 1.55; }
+.info-card .ic-sub { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
+
+/* ── SECTION HEADING ── */
+.section { margin: 20px 20px 0; }
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sec-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+.sec-dot.lav { background: var(--lavender); }
+.sec-label { font-size: 8.5px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--lavender); }
+.sec-line { flex: 1; height: 0.5px; background: rgba(207,167,102,.15); }
+
+/* ── SCHEDULE ── */
+.schedule { background: var(--navy-dark); border: 0.5px solid var(--border-gold); border-radius: 10px; overflow: hidden; }
+.sched-item { display: flex; gap: 16px; padding: 14px 18px; border-bottom: 0.5px solid rgba(207,167,102,.08); align-items: flex-start; }
+.sched-item:last-child { border-bottom: none; }
+.sched-time { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--gold); min-width: 72px; padding-top: 2px; }
+.sched-content .sched-title { font-size: 13px; color: var(--text); }
+.sched-content .sched-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.5; }
+
+/* ── SEARCH BOX ── */
+.search-box {
+  background: var(--navy-dark); border: 0.5px solid var(--border-gold);
+  border-radius: 10px; padding: 18px;
+}
+.search-row { display: flex; gap: 10px; margin-bottom: 0; }
+.search-input {
+  flex: 1; background: rgba(255,255,255,.04);
+  border: 0.5px solid var(--border-lav); border-radius: 7px;
+  padding: 11px 14px; color: var(--text); font-size: 14px; outline: none;
+  font-family: 'Nunito', sans-serif;
+}
+.search-input::placeholder { color: rgba(240,236,230,.22); }
+.search-input:focus { border-color: rgba(207,167,102,.5); }
+.btn-gold {
+  background: var(--gold); color: #151b35; border: none;
+  border-radius: 7px; padding: 11px 18px; font-size: 11px;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  font-family: 'Nunito', sans-serif; white-space: nowrap;
+}
+.btn-gold:hover { opacity: .88; }
+.btn-lav {
+  background: rgba(176,159,196,.15); color: var(--lavender); border: 0.5px solid var(--border-lav);
+  border-radius: 7px; padding: 11px 18px; font-size: 11px;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  font-family: 'Nunito', sans-serif; white-space: nowrap;
+}
+.result-box {
+  margin-top: 14px; padding: 16px; border-radius: 8px;
+  background: rgba(207,167,102,.06); border: 0.5px solid var(--border-gold);
+  display: none;
+}
+.result-box.show { display: block; }
+.result-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); margin-bottom: 6px; }
+.result-table { font-size: 38px; font-family: 'Cormorant Garamond', serif; color: var(--text); text-align: center; }
+.result-label { font-size: 9px; letter-spacing: 3px; color: var(--text-muted); text-align: center; text-transform: uppercase; }
+.result-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.error-box {
+  margin-top: 14px; padding: 14px; border-radius: 8px;
+  background: rgba(255,100,100,.06); border: 0.5px solid rgba(255,100,100,.2);
+  font-size: 13px; color: rgba(255,160,160,.8); display: none;
+}
+.error-box.show { display: block; }
+
+/* ── RSVP FORM ── */
+.form-card { background: var(--navy-dark); border: 0.5px solid var(--border-gold); border-radius: 10px; padding: 20px; }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; display: block; }
+.form-input {
+  width: 100%; background: rgba(255,255,255,.04);
+  border: 0.5px solid var(--border-lav); border-radius: 7px;
+  padding: 11px 14px; color: var(--text); font-size: 14px; outline: none;
+  font-family: 'Nunito', sans-serif;
+}
+.form-input:focus { border-color: rgba(207,167,102,.5); }
+.radio-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.radio-btn {
+  flex: 1; min-width: 80px; background: rgba(255,255,255,.03);
+  border: 0.5px solid var(--border-lav); border-radius: 7px;
+  padding: 10px; text-align: center; cursor: pointer;
+  font-size: 12px; color: var(--text-muted); transition: all .2s;
+}
+.radio-btn.selected { border-color: var(--gold); color: var(--gold); background: rgba(207,167,102,.08); }
+.success-msg {
+  text-align: center; padding: 20px;
+  display: none;
+}
+.success-msg.show { display: block; }
+.success-msg i { font-size: 36px; color: var(--gold); display: block; margin-bottom: 10px; }
+.success-msg p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+/* ── PHOTO PAGE ── */
+.photo-upload-area {
+  background: var(--navy-dark); border: 0.5px dashed rgba(207,167,102,.3);
+  border-radius: 10px; padding: 32px; text-align: center; cursor: pointer;
+  transition: all .2s;
+}
+.photo-upload-area:hover { border-color: var(--gold); background: rgba(207,167,102,.04); }
+.photo-upload-area i { font-size: 36px; color: rgba(207,167,102,.4); display: block; margin-bottom: 12px; }
+.photo-upload-area p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.photo-upload-area span { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; margin-top: 10px; display: block; }
+#photo-input { display: none; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.photo-thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.upload-progress { margin-top: 12px; font-size: 12px; color: var(--lavender); text-align: center; }
+
+/* ── STAFF GATE ── */
+.staff-gate { background: var(--navy-dark); border: 0.5px solid var(--border-lav); border-radius: 10px; padding: 24px; max-width: 360px; margin: 0 auto; }
+.staff-gate-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; text-align: center; color: var(--lavender); margin-bottom: 6px; }
+.staff-gate-sub { font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 20px; }
+.staff-panel { display: none; }
+.staff-panel.active { display: block; }
+.staff-nav { display: flex; gap: 8px; margin-bottom: 20px; }
+.staff-tab {
+  flex: 1; background: rgba(176,159,196,.08); border: 0.5px solid var(--border-lav);
+  border-radius: 7px; padding: 10px; text-align: center; cursor: pointer;
+  font-size: 11px; color: var(--lavender); letter-spacing: 1px; transition: all .2s;
+}
+.staff-tab.active { background: rgba(176,159,196,.18); border-color: var(--lavender); }
+.staff-tab-content { display: none; }
+.staff-tab-content.active { display: block; }
+
+/* ── GUEST LIST (CHECKIN) ── */
+.guest-list { background: var(--navy-dark); border: 0.5px solid var(--border-gold); border-radius: 10px; overflow: hidden; }
+.guest-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 0.5px solid rgba(207,167,102,.08);
+}
+.guest-row:last-child { border-bottom: none; }
+.guest-row.checked-in { opacity: .5; }
+.guest-info .g-name { font-size: 14px; color: var(--text); }
+.guest-info .g-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.checkin-btn {
+  background: rgba(207,167,102,.1); border: 0.5px solid var(--border-gold);
+  border-radius: 6px; padding: 6px 14px; font-size: 11px; color: var(--gold);
+  cursor: pointer; font-family: 'Nunito', sans-serif; white-space: nowrap;
+}
+.checkin-btn.done {
+  background: rgba(100,200,100,.08); border-color: rgba(100,200,100,.2); color: rgba(130,220,130,.8);
+  cursor: default;
+}
+.gift-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gift-table th { font-size: 9px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; padding: 8px 12px; text-align: left; border-bottom: 0.5px solid var(--border-gold); }
+.gift-table td { padding: 10px 12px; border-bottom: 0.5px solid rgba(207,167,102,.06); color: var(--text); }
+.gift-total { display: flex; justify-content: space-between; padding: 14px 16px; font-size: 13px; }
+.gift-total .total-label { color: var(--text-muted); letter-spacing: 1px; }
+.gift-total .total-amt { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--gold); }
+
+/* ── FLORAL DIVIDER ── */
+.floral-div { text-align: center; padding: 6px 0; margin: 16px 20px; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 20px; margin-top: 20px;
+  border-top: 0.5px solid rgba(207,167,102,.1);
+}
+.footer p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: rgba(240,236,230,.28); letter-spacing: 2px; }
+.footer em { color: var(--gold); }
+
+/* ── UTILITIES ── */
+.pb-safe { padding-bottom: 32px; }
+.mt-10 { margin-top: 10px; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); font-size: 12px; }
+.tag {
+  display: inline-block; font-size: 9px; letter-spacing: 1.5px;
+  padding: 3px 10px; border-radius: 20px; text-transform: uppercase;
+}
+.tag-gold { background: rgba(207,167,102,.12); color: var(--gold); border: 0.5px solid var(--border-gold); }
+.tag-lav { background: rgba(176,159,196,.1); color: var(--lavender); border: 0.5px solid var(--border-lav); }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-logo" onclick="navigate('home')">峻 & 柔</div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="navigate('info')">婚禮資訊</button>
+    <button class="nav-btn" onclick="navigate('seat')">座位查詢</button>
+    <button class="nav-btn" onclick="navigate('rsvp')">RSVP</button>
+    <button class="nav-btn staff-btn-nav" onclick="navigate('staff')">工作人員</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-topbar"></div>
+    <svg class="floral left" width="80" height="190" viewBox="0 0 90 200" fill="none">
+      <path d="M70 190 Q55 160 60 130 Q65 100 50 75 Q38 55 45 30" stroke="#CFA766" stroke-width="0.8" fill="none"/>
+      <path d="M60 130 Q40 120 28 108" stroke="#CFA766" stroke-width="0.6" fill="none"/>
+      <path d="M50 75 Q30 68 18 55" stroke="#B09FC4" stroke-width="0.6" fill="none"/>
+      <circle cx="28" cy="108" r="4" fill="none" stroke="#CFA766" stroke-width="0.6"/><circle cx="26" cy="104" r="2" fill="#CFA766" opacity="0.4"/>
+      <circle cx="18" cy="55" r="3.5" fill="none" stroke="#B09FC4" stroke-width="0.6"/><circle cx="17" cy="52" r="1.5" fill="#B09FC4" opacity="0.4"/>
+      <path d="M45 30 Q35 15 42 5" stroke="#CFA766" stroke-width="0.6" fill="none"/>
+      <circle cx="42" cy="5" r="3" fill="none" stroke="#CFA766" stroke-width="0.6"/>
+      <path d="M60 130 Q72 118 80 112" stroke="#CFA766" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <path d="M50 75 Q63 65 73 60" stroke="#B09FC4" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <ellipse cx="80" cy="110" rx="4" ry="5" stroke="#CFA766" stroke-width="0.5" fill="none" opacity="0.35" transform="rotate(20 80 110)"/>
+      <ellipse cx="73" cy="58" rx="3" ry="4" stroke="#B09FC4" stroke-width="0.5" fill="none" opacity="0.35" transform="rotate(-15 73 58)"/>
+      <path d="M65 155 Q48 148 38 138" stroke="#B09FC4" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <circle cx="38" cy="138" r="3" fill="none" stroke="#B09FC4" stroke-width="0.5"/>
+    </svg>
+    <svg class="floral right" width="80" height="190" viewBox="0 0 90 200" fill="none">
+      <path d="M70 190 Q55 160 60 130 Q65 100 50 75 Q38 55 45 30" stroke="#CFA766" stroke-width="0.8" fill="none"/>
+      <path d="M60 130 Q40 120 28 108" stroke="#CFA766" stroke-width="0.6" fill="none"/>
+      <path d="M50 75 Q30 68 18 55" stroke="#B09FC4" stroke-width="0.6" fill="none"/>
+      <circle cx="28" cy="108" r="4" fill="none" stroke="#CFA766" stroke-width="0.6"/><circle cx="26" cy="104" r="2" fill="#CFA766" opacity="0.4"/>
+      <circle cx="18" cy="55" r="3.5" fill="none" stroke="#B09FC4" stroke-width="0.6"/><circle cx="17" cy="52" r="1.5" fill="#B09FC4" opacity="0.4"/>
+      <path d="M45 30 Q35 15 42 5" stroke="#CFA766" stroke-width="0.6" fill="none"/>
+      <circle cx="42" cy="5" r="3" fill="none" stroke="#CFA766" stroke-width="0.6"/>
+      <path d="M60 130 Q72 118 80 112" stroke="#CFA766" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <path d="M50 75 Q63 65 73 60" stroke="#B09FC4" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <ellipse cx="80" cy="110" rx="4" ry="5" stroke="#CFA766" stroke-width="0.5" fill="none" opacity="0.35" transform="rotate(20 80 110)"/>
+      <ellipse cx="73" cy="58" rx="3" ry="4" stroke="#B09FC4" stroke-width="0.5" fill="none" opacity="0.35" transform="rotate(-15 73 58)"/>
+      <path d="M65 155 Q48 148 38 138" stroke="#B09FC4" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <circle cx="38" cy="138" r="3" fill="none" stroke="#B09FC4" stroke-width="0.5"/>
+    </svg>
+    <div class="monogram-wrap">
+      <div class="monogram-ring"><div class="mono-text">W & E</div></div>
+    </div>
+    <div class="hero-tag">我們結婚了</div>
+    <div class="role-row">
+      <span class="role-label">新郎</span>
+      <span class="role-label">新娘</span>
+    </div>
+    <div class="hero-names-zh">彣峻<span class="hero-amp">&</span>韋澄</div>
+    <div class="hero-names-en">Will & Emma</div>
+    <div class="ornament">
+      <div class="orn-line"></div><div class="orn-d"></div><div class="orn-d2"></div><div class="orn-d"></div><div class="orn-line"></div>
+    </div>
+    <div class="hero-date">Saturday · January 16, 2027</div>
+    <div class="hero-venue">日航酒店 · 高雄</div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <div class="qa-card" onclick="navigate('seat')">
+      <i class="ti ti-armchair"></i>
+      <div class="qa-label">查詢座位</div>
+    </div>
+    <div class="qa-card" onclick="navigate('rsvp')">
+      <i class="ti ti-check"></i>
+      <div class="qa-label">確認出席</div>
+    </div>
+    <div class="qa-card" onclick="navigate('info')">
+      <i class="ti ti-map-pin"></i>
+      <div class="qa-label">婚禮資訊</div>
+    </div>
+    <div class="qa-card" onclick="navigate('photos')">
+      <i class="ti ti-camera"></i>
+      <div class="qa-label">上傳照片</div>
+    </div>
+  </div>
+
+  <!-- Floral divider -->
+  <div class="floral-div">
+    <svg width="260" height="24" viewBox="0 0 300 28" fill="none">
+      <line x1="0" y1="14" x2="110" y2="14" stroke="#CFA766" stroke-width="0.5" opacity="0.25"/>
+      <circle cx="120" cy="14" r="3" fill="none" stroke="#CFA766" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="134" cy="10" r="2" fill="none" stroke="#B09FC4" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="134" cy="18" r="2" fill="none" stroke="#B09FC4" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="150" cy="14" r="4" fill="none" stroke="#CFA766" stroke-width="0.7" opacity="0.7"/>
+      <circle cx="150" cy="14" r="1.5" fill="#CFA766" opacity="0.4"/>
+      <circle cx="166" cy="10" r="2" fill="none" stroke="#B09FC4" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="166" cy="18" r="2" fill="none" stroke="#B09FC4" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="180" cy="14" r="3" fill="none" stroke="#CFA766" stroke-width="0.6" opacity="0.5"/>
+      <line x1="190" y1="14" x2="300" y2="14" stroke="#CFA766" stroke-width="0.5" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <div class="footer pb-safe">
+    <p><em>彣峻 & 韋澄</em> · 2027 · 01 · 16</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: INFO
+══════════════════════════════════════════ -->
+<div id="page-info" class="page">
+  <div class="section">
+    <div class="sec-head"><div class="sec-dot"></div><div class="sec-label">婚禮資訊</div><div class="sec-line"></div></div>
+    <div class="info-cards">
+      <div class="info-card">
+        <i class="ti ti-calendar-event"></i>
+        <div class="ic-label">日期</div>
+        <div class="ic-val">2027年1月16日</div>
+        <div class="ic-sub">星期六</div>
+      </div>
+      <div class="info-card">
+        <i class="ti ti-clock"></i>
+        <div class="ic-label">開席時間</div>
+        <div class="ic-val">中午 12:00</div>
+        <div class="ic-sub">敬請準時入座</div>
+      </div>
+      <div class="info-card" style="grid-column: span 2;">
+        <i class="ti ti-building"></i>
+        <div class="ic-label">婚宴場地</div>
+        <div class="ic-val">高雄日航酒店</div>
+        <div class="ic-sub">806023 高雄市前鎮區林森四路268號</div>
+      </div>
+      <div class="info-card" style="grid-column: span 2;">
+        <i class="ti ti-car"></i>
+        <div class="ic-label">停車資訊</div>
+        <div class="ic-val">停車</div>
+        <div class="ic-sub">· 酒店地下停車場可停<br>· 酒店對面停車場亦可使用</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head"><div class="sec-dot lav"></div><div class="sec-label">當日流程</div><div class="sec-line"></div></div>
+    <div class="schedule">
+      <div class="sched-item">
+        <div class="sched-time">11:30</div>
+        <div class="sched-content">
+          <div class="sched-title">賓客入場</div>
+          <div class="sched-desc">請至迎賓桌簽到入座</div>
+        </div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">12:00</div>
+        <div class="sched-content">
+          <div class="sched-title">婚宴開席</div>
+          <div class="sched-desc">準時開席，敬請入座</div>
+        </div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">12:35</div>
+        <div class="sched-content">
+          <div class="sched-title">播放婚紗 MV</div>
+          <div class="sched-desc"></div>
+        </div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">12:40</div>
+        <div class="sched-content">
+          <div class="sched-title">雙方親友致詞</div>
+          <div class="sched-desc"></div>
+        </div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">13:05</div>
+        <div class="sched-content">
+          <div class="sched-title">新人二次進場</div>
+          <div class="sched-desc">播放成長 MV</div>
+        </div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">13:35</div>
+        <div class="sched-content">
+          <div class="sched-title">婚禮遊戲 & 敬酒</div>
+          <div class="sched-desc">刮刮卡賓果、踩氣球、抽捧花、逐桌敬酒</div>
+        </div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">15:00</div>
+        <div class="sched-content">
+          <div class="sched-title">送客</div>
+          <div class="sched-desc">感謝各位蒞臨，準備喜糖與送客禮</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer pb-safe">
+    <p><em>彣峻 & 韋澄</em> · 2027 · 01 · 16</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: SEAT LOOKUP
+══════════════════════════════════════════ -->
+<div id="page-seat" class="page">
+  <div class="section">
+    <div class="sec-head"><div class="sec-dot"></div><div class="sec-label">座位查詢</div><div class="sec-line"></div></div>
+    <div class="search-box">
+      <div class="search-row">
+        <input class="search-input" id="seat-input" placeholder="請輸入您的姓名…" />
+        <button class="btn-gold" onclick="searchSeat()">查詢</button>
+      </div>
+      <div class="result-box" id="seat-result">
+        <div class="result-name" id="result-name"></div>
+        <div class="result-table" id="result-table"></div>
+        <div class="result-label">桌次</div>
+        <div class="result-row" style="margin-top:10px;">
+          <span id="result-side"></span>
+          <span id="result-rel"></span>
+        </div>
+      </div>
+      <div class="error-box" id="seat-error">查無此姓名，請確認姓名後再試，或洽詢迎賓人員。</div>
+    </div>
+    <p class="text-muted mt-10 text-center">如有問題請至迎賓桌洽詢工作人員</p>
+  </div>
+  <div class="footer pb-safe"><p><em>彣峻 & 韋澄</em> · 2027 · 01 · 16</p></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: RSVP
+══════════════════════════════════════════ -->
+<div id="page-rsvp" class="page">
+  <div class="section">
+    <div class="sec-head"><div class="sec-dot lav"></div><div class="sec-label">確認出席</div><div class="sec-line"></div></div>
+    <div class="form-card">
+      <div id="rsvp-form-content">
+        <div class="form-group">
+          <label class="form-label">您的姓名</label>
+          <input class="form-input" id="rsvp-name" placeholder="請輸入姓名" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">出席狀況</label>
+          <div class="radio-group">
+            <div class="radio-btn selected" id="rsvp-yes" onclick="selectRsvp('出席')">✓ 我會出席</div>
+            <div class="radio-btn" id="rsvp-no" onclick="selectRsvp('不出席')">✗ 無法出席</div>
+          </div>
+        </div>
+        <div class="form-group" id="rsvp-diet-group">
+          <label class="form-label">飲食需求</label>
+          <div class="radio-group">
+            <div class="radio-btn selected" id="diet-none" onclick="selectDiet('一般')">一般</div>
+            <div class="radio-btn" id="diet-veg" onclick="selectDiet('素食')">素食</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">備註（選填）</label>
+          <input class="form-input" id="rsvp-notes" placeholder="如有其他需求請填寫" />
+        </div>
+        <button class="btn-gold" style="width:100%;padding:13px;" onclick="submitRsvp()">送出確認</button>
+      </div>
+      <div class="success-msg" id="rsvp-success">
+        <i class="ti ti-circle-check"></i>
+        <p id="rsvp-success-msg">感謝您的回覆！<br>我們非常期待與您共度這美好的一天。</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer pb-safe"><p><em>彣峻 & 韋澄</em> · 2027 · 01 · 16</p></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PHOTOS
+══════════════════════════════════════════ -->
+<div id="page-photos" class="page">
+  <div class="section">
+    <div class="sec-head"><div class="sec-dot lav"></div><div class="sec-label">照片上傳</div><div class="sec-line"></div></div>
+    <div class="photo-upload-area" onclick="document.getElementById('photo-input').click()">
+      <i class="ti ti-camera"></i>
+      <p>分享您在婚禮現場拍攝的美好瞬間<br>所有照片將收錄於彣峻 & 韋澄的共同相簿</p>
+      <span>點擊上傳 / 選擇照片或影片</span>
+    </div>
+    <input type="file" id="photo-input" accept="image/*,video/*" multiple onchange="handlePhotoUpload(event)">
+    <div class="upload-progress" id="upload-progress"></div>
+    <div class="photo-grid" id="photo-grid"></div>
+  </div>
+  <div class="footer pb-safe"><p><em>彣峻 & 韋澄</em> · 2027 · 01 · 16</p></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: STAFF
+══════════════════════════════════════════ -->
+<div id="page-staff" class="page">
+  <!-- Password Gate -->
+  <div class="section" id="staff-gate-section">
+    <div class="sec-head"><div class="sec-dot lav"></div><div class="sec-label">工作人員專區</div><div class="sec-line"></div></div>
+    <div class="staff-gate">
+      <div class="staff-gate-title">Staff Panel</div>
+      <div class="staff-gate-sub">請輸入工作人員密碼</div>
+      <div class="form-group">
+        <input class="form-input" id="staff-pw-input" type="password" placeholder="密碼" onkeydown="if(event.key==='Enter')staffLogin()" />
+      </div>
+      <button class="btn-lav" style="width:100%;padding:12px;" onclick="staffLogin()">登入</button>
+      <div class="error-box" id="staff-pw-error" style="margin-top:10px;">密碼錯誤，請再試一次。</div>
+    </div>
+  </div>
+
+  <!-- Staff Panel Content -->
+  <div class="staff-panel" id="staff-panel-content">
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-dot lav"></div>
+        <div class="sec-label">工作人員專區</div>
+        <div class="sec-line"></div>
+        <span class="tag tag-lav" style="cursor:pointer;" onclick="staffLogout()">登出</span>
+      </div>
+      <div class="staff-nav">
+        <div class="staff-tab active" onclick="switchStaffTab('checkin')">賓客簽到</div>
+        <div class="staff-tab" onclick="switchStaffTab('gifts')">禮金登記</div>
+        <div class="staff-tab" onclick="switchStaffTab('seating')">帶位查詢</div>
+      </div>
+
+      <!-- TAB: 賓客簽到 -->
+      <div class="staff-tab-content active" id="tab-checkin">
+        <div class="search-box" style="margin-bottom:12px;">
+          <div class="search-row">
+            <input class="search-input" id="checkin-search" placeholder="搜尋賓客姓名…" oninput="filterGuests()" />
+          </div>
+        </div>
+        <div class="guest-list" id="guest-list">
+          <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">載入中…</div>
+        </div>
+        <div style="padding:10px 0;font-size:11px;color:var(--text-muted);text-align:right;" id="checkin-stats"></div>
+      </div>
+
+      <!-- TAB: 禮金登記 -->
+      <div class="staff-tab-content" id="tab-gifts">
+        <div class="form-card" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label class="form-label">賓客姓名</label>
+            <input class="form-input" id="gift-name" placeholder="請輸入姓名" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">禮金金額（元）</label>
+            <input class="form-input" id="gift-amount" type="number" placeholder="例：3000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">信封編號（選填）</label>
+            <input class="form-input" id="gift-envelope" placeholder="例：A-001" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">備註（選填）</label>
+            <input class="form-input" id="gift-notes" placeholder="" />
+          </div>
+          <button class="btn-gold" style="width:100%;padding:12px;" onclick="recordGift()">登記禮金</button>
+          <div class="success-msg" id="gift-success" style="padding:10px 0;">
+            <i class="ti ti-circle-check" style="font-size:24px;margin-bottom:4px;"></i>
+            <p>已成功登記！</p>
+          </div>
+        </div>
+
+        <div class="sec-head"><div class="sec-dot"></div><div class="sec-label">今日禮金記錄</div><div class="sec-line"></div></div>
+        <div style="background:var(--navy-dark);border:0.5px solid var(--border-gold);border-radius:10px;overflow:hidden;">
+          <table class="gift-table">
+            <thead><tr><th>姓名</th><th>金額</th><th>信封</th></tr></thead>
+            <tbody id="gift-list-body"><tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">載入中…</td></tr></tbody>
+          </table>
+          <div class="gift-total">
+            <span class="total-label">總計</span>
+            <span class="total-amt" id="gift-total-amt">NT$ 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: 帶位查詢 -->
+      <div class="staff-tab-content" id="tab-seating">
+        <div class="search-box">
+          <div class="search-row">
+            <input class="search-input" id="seating-input" placeholder="搜尋賓客姓名…" />
+            <button class="btn-gold" onclick="searchSeating()">查詢</button>
+          </div>
+          <div class="result-box" id="seating-result">
+            <div class="result-name" id="seating-name"></div>
+            <div class="result-table" id="seating-table"></div>
+            <div class="result-label">桌次</div>
+            <div class="result-row" style="margin-top:10px;">
+              <span id="seating-side"></span>
+              <span id="seating-rsvp"></span>
+            </div>
+          </div>
+          <div class="error-box" id="seating-error">查無此賓客。</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer pb-safe"><p><em>彣峻 & 韋澄</em> · 2027 · 01 · 16</p></div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────
+const SUPABASE_URL = 'https://evweofpnnixmnxpeteqf.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_AXKOQephCWBsFIZ9u8BPzw_rgHFvk7I';
+const STAFF_PASSWORD = 'will0116emma'; // ← 可以在這裡改密碼
+
+// ── INIT ────────────────────────────────────────────
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentPage = 'home';
+let staffLoggedIn = false;
+let allGuests = [];
+let rsvpChoice = '出席';
+let dietChoice = '一般';
+
+// ── ROUTER ──────────────────────────────────────────
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+
+  if (page === 'staff') initStaffPage();
+  if (page === 'staff' && staffLoggedIn) loadStaffData();
+}
+
+// ── SEAT LOOKUP ─────────────────────────────────────
+async function searchSeat() {
+  const name = document.getElementById('seat-input').value.trim();
+  const resultBox = document.getElementById('seat-result');
+  const errorBox = document.getElementById('seat-error');
+  resultBox.classList.remove('show');
+  errorBox.classList.remove('show');
+  if (!name) return;
+
+  const { data, error } = await sb.from('guests').select('*').ilike('name', '%' + name + '%');
+  if (error || !data || data.length === 0) {
+    errorBox.classList.add('show'); return;
+  }
+  const g = data[0];
+  document.getElementById('result-name').textContent = g.name;
+  document.getElementById('result-table').textContent = g.table_number || '—';
+  document.getElementById('result-side').textContent = g.side || '';
+  document.getElementById('result-rel').textContent = g.relationship || '';
+  resultBox.classList.add('show');
+}
+document.getElementById('seat-input').addEventListener('keydown', e => { if (e.key === 'Enter') searchSeat(); });
+
+// ── RSVP ────────────────────────────────────────────
+function selectRsvp(val) {
+  rsvpChoice = val;
+  document.getElementById('rsvp-yes').classList.toggle('selected', val === '出席');
+  document.getElementById('rsvp-no').classList.toggle('selected', val === '不出席');
+  document.getElementById('rsvp-diet-group').style.display = val === '出席' ? 'block' : 'none';
+}
+function selectDiet(val) {
+  dietChoice = val;
+  document.getElementById('diet-none').classList.toggle('selected', val === '一般');
+  document.getElementById('diet-veg').classList.toggle('selected', val === '素食');
+}
+async function submitRsvp() {
+  const name = document.getElementById('rsvp-name').value.trim();
+  if (!name) { alert('請輸入姓名'); return; }
+  const notes = document.getElementById('rsvp-notes').value.trim();
+  const diet = rsvpChoice === '出席' ? dietChoice : null;
+
+  // Try to find guest and update
+  const { data } = await sb.from('guests').select('id').ilike('name', '%' + name + '%');
+  if (data && data.length > 0) {
+    await sb.from('guests').update({ rsvp_status: rsvpChoice, notes: notes || null }).eq('id', data[0].id);
+  } else {
+    // Guest not in list yet — just add a record
+    await sb.from('guests').insert({ name, rsvp_status: rsvpChoice, notes: notes || null });
+  }
+
+  document.getElementById('rsvp-form-content').style.display = 'none';
+  const successEl = document.getElementById('rsvp-success');
+  successEl.classList.add('show');
+  if (rsvpChoice === '不出席') {
+    document.getElementById('rsvp-success-msg').textContent = '感謝您的回覆，我們理解您無法出席，期待未來有機會相聚！';
+  }
+}
+
+// ── PHOTO UPLOAD ────────────────────────────────────
+async function handlePhotoUpload(event) {
+  const files = Array.from(event.target.files);
+  if (files.length === 0) return;
+  const progressEl = document.getElementById('upload-progress');
+  const gridEl = document.getElementById('photo-grid');
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    progressEl.textContent = `上傳中 ${i + 1} / ${files.length}…`;
+    const fileName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g, '_');
+    const { data, error } = await sb.storage.from('wedding-photos').upload(fileName, file);
+    if (!error) {
+      const { data: urlData } = sb.storage.from('wedding-photos').getPublicUrl(fileName);
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = urlData.publicUrl;
+        img.className = 'photo-thumb';
+        gridEl.appendChild(img);
+      }
+    }
+  }
+  progressEl.textContent = `已成功上傳 ${files.length} 個檔案！`;
+  event.target.value = '';
+}
+
+// ── STAFF AUTH ───────────────────────────────────────
+function initStaffPage() {
+  const gateEl = document.getElementById('staff-gate-section');
+  const panelEl = document.getElementById('staff-panel-content');
+  if (staffLoggedIn) {
+    gateEl.style.display = 'none';
+    panelEl.classList.add('active');
+  } else {
+    gateEl.style.display = 'block';
+    panelEl.classList.remove('active');
+  }
+}
+function staffLogin() {
+  const pw = document.getElementById('staff-pw-input').value;
+  const errEl = document.getElementById('staff-pw-error');
+  if (pw === STAFF_PASSWORD) {
+    staffLoggedIn = true;
+    errEl.classList.remove('show');
+    initStaffPage();
+    loadStaffData();
+  } else {
+    errEl.classList.add('show');
+  }
+}
+function staffLogout() {
+  staffLoggedIn = false;
+  document.getElementById('staff-pw-input').value = '';
+  initStaffPage();
+}
+
+// ── STAFF DATA ───────────────────────────────────────
+async function loadStaffData() {
+  await loadGuests();
+  await loadGifts();
+}
+
+async function loadGuests() {
+  const { data } = await sb.from('guests').select('*').eq('invite_type', '宴客').order('table_number');
+  allGuests = data || [];
+  renderGuestList(allGuests);
+  const total = allGuests.length;
+  const checked = allGuests.filter(g => g.checked_in).length;
+  document.getElementById('checkin-stats').textContent = `已到 ${checked} / ${total} 位`;
+}
+
+function renderGuestList(guests) {
+  const el = document.getElementById('guest-list');
+  if (!guests.length) {
+    el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">尚無賓客資料</div>';
+    return;
+  }
+  el.innerHTML = guests.map(g => `
+    <div class="guest-row ${g.checked_in ? 'checked-in' : ''}" id="gr-${g.id}">
+      <div class="guest-info">
+        <div class="g-name">${g.name}</div>
+        <div class="g-meta">桌 ${g.table_number || '—'} · ${g.side || ''} ${g.relationship ? '· ' + g.relationship : ''}</div>
+      </div>
+      ${g.checked_in
+        ? `<span class="checkin-btn done">✓ 已到</span>`
+        : `<button class="checkin-btn" onclick="checkIn('${g.id}')">簽到</button>`
+      }
+    </div>`).join('');
+}
+
+function filterGuests() {
+  const q = document.getElementById('checkin-search').value.trim().toLowerCase();
+  if (!q) { renderGuestList(allGuests); return; }
+  renderGuestList(allGuests.filter(g => g.name.toLowerCase().includes(q)));
+}
+
+async function checkIn(id) {
+  await sb.from('guests').update({ checked_in: true, checked_in_at: new Date().toISOString() }).eq('id', id);
+  const g = allGuests.find(x => x.id === id);
+  if (g) g.checked_in = true;
+  const row = document.getElementById('gr-' + id);
+  if (row) {
+    row.classList.add('checked-in');
+    row.querySelector('.checkin-btn').outerHTML = `<span class="checkin-btn done">✓ 已到</span>`;
+  }
+  const total = allGuests.length;
+  const checked = allGuests.filter(g => g.checked_in).length;
+  document.getElementById('checkin-stats').textContent = `已到 ${checked} / ${total} 位`;
+}
+
+async function loadGifts() {
+  const { data } = await sb.from('gifts').select('*').order('recorded_at', { ascending: false });
+  const gifts = data || [];
+  const body = document.getElementById('gift-list-body');
+  if (!gifts.length) {
+    body.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">尚無禮金記錄</td></tr>';
+    document.getElementById('gift-total-amt').textContent = 'NT$ 0';
+    return;
+  }
+  body.innerHTML = gifts.map(g => `
+    <tr>
+      <td>${g.guest_name}</td>
+      <td style="color:var(--gold);">NT$ ${g.amount.toLocaleString()}</td>
+      <td style="color:var(--text-muted);">${g.envelope_number || '—'}</td>
+    </tr>`).join('');
+  const total = gifts.reduce((sum, g) => sum + g.amount, 0);
+  document.getElementById('gift-total-amt').textContent = 'NT$ ' + total.toLocaleString();
+}
+
+async function recordGift() {
+  const name = document.getElementById('gift-name').value.trim();
+  const amount = parseInt(document.getElementById('gift-amount').value);
+  const envelope = document.getElementById('gift-envelope').value.trim();
+  const notes = document.getElementById('gift-notes').value.trim();
+  if (!name || !amount) { alert('請填寫姓名與金額'); return; }
+
+  await sb.from('gifts').insert({ guest_name: name, amount, envelope_number: envelope || null, notes: notes || null });
+  document.getElementById('gift-name').value = '';
+  document.getElementById('gift-amount').value = '';
+  document.getElementById('gift-envelope').value = '';
+  document.getElementById('gift-notes').value = '';
+
+  const successEl = document.getElementById('gift-success');
+  successEl.classList.add('show');
+  setTimeout(() => successEl.classList.remove('show'), 2000);
+  await loadGifts();
+}
+
+async function searchSeating() {
+  const name = document.getElementById('seating-input').value.trim();
+  const resultBox = document.getElementById('seating-result');
+  const errorBox = document.getElementById('seating-error');
+  resultBox.classList.remove('show');
+  errorBox.classList.remove('show');
+  if (!name) return;
+
+  const { data } = await sb.from('guests').select('*').ilike('name', '%' + name + '%');
+  if (!data || data.length === 0) { errorBox.classList.add('show'); return; }
+  const g = data[0];
+  document.getElementById('seating-name').textContent = g.name;
+  document.getElementById('seating-table').textContent = g.table_number || '—';
+  document.getElementById('seating-side').textContent = g.side || '';
+  document.getElementById('seating-rsvp').innerHTML = `<span class="tag ${g.rsvp_status === '出席' ? 'tag-gold' : 'tag-lav'}">${g.rsvp_status || '待確認'}</span>`;
+  resultBox.classList.add('show');
+}
+document.getElementById('seating-input').addEventListener('keydown', e => { if (e.key === 'Enter') searchSeating(); });
+
+// ── TABS ────────────────────────────────────────────
+function switchStaffTab(tab) {
+  document.querySelectorAll('.staff-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.staff-tab-content').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ── START ────────────────────────────────────────────
+navigate('home');
+</script>
+</body>
+</html>
