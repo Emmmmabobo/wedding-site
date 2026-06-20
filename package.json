@@ -1,0 +1,17 @@
+{
+  "name": "wedding-site",
+  "version": "1.0.0",
+  "description": "婚禮籌備平台 - Wedding Hub",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build needed for static site'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "node-fetch": "^3.3.0"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  }
+}

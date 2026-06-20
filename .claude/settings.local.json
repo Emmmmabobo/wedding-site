@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__2aeb8a9a-e6c6-4b06-9318-95bc41cd80ab__read_file_content"
+    ]
+  }
+}
